@@ -21,8 +21,11 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    - name: Build debug APK
-      run: ./gradlew assembleDebug
+    - name: Check documentfile dependency
+      run: ./gradlew :app:dependencies --configuration debugCompileClasspath | grep documentfile
+
+    - name: Clean and Build debug APK
+      run: ./gradlew clean assembleDebug --refresh-dependencies --no-daemon --no-build-cache
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
